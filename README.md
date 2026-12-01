@@ -81,18 +81,24 @@ The agent should:
 3. Stream that document into a 375 frame and a 1440 frame on a canvas named `Stadt Wien Entwurf - [Topic]`.
 4. Load `wiener-melange.bundle.min.css` and `bundle.min.js` for the current theme version (v2.10.0 on 2026-11-03).
 5. Screenshot both frames and correct what does not match.
+6. Run `python3 -I scripts/check_frame.py` on the frame HTML. Every tag, attribute, class and icon must be in the handbook allowlist.
+
+The skill only uses patterns that exist in the pattern library, copied as the handbook shows them. It does not invent new patterns, modify existing ones, or add CSS. A region with no matching pattern becomes a labelled gap and is listed in the handoff.
 
 An imported copy of the live page is a reference only. Doop strips scripts on import, so the working frames are the fetched pattern HTML.
 
 ## What is in the skill
 
-- [SKILL.md](skills/stadt-wien-doop-prototyper/SKILL.md) — when to build, the fetch-don't-redraw rule, content rules, verification
-- [Doop workflow](skills/stadt-wien-doop-prototyper/references/doop-workflow.md) — tool sequence, frame sizes, streaming, Paper fallback
-- [Page shell](skills/stadt-wien-doop-prototyper/references/page-shell.md) — the document head that loads the theme
-- [Handbook fetch](skills/stadt-wien-doop-prototyper/references/handbuch-fetch.md) — where on a pattern page the real example HTML sits
-- [Pattern index](skills/stadt-wien-doop-prototyper/references/pattern-index.md) — the 67 pattern slugs
-- [Foundations](skills/stadt-wien-doop-prototyper/references/foundations.md) — tokens for checking a screenshot
-- [Layout archetypes](skills/stadt-wien-doop-prototyper/references/layout-archetypes.md) — sequences taken from live pages
+- [SKILL.md](skills/stadt-wien-doop-prototyper/SKILL.md): when to build, the pattern lock (only existing patterns, unmodified), content rules, verification
+- [Doop workflow](skills/stadt-wien-doop-prototyper/references/doop-workflow.md): tool sequence, frame sizes, streaming, Paper fallback
+- [Page shell](skills/stadt-wien-doop-prototyper/references/page-shell.md): the document head that loads the theme
+- [Handbook fetch](skills/stadt-wien-doop-prototyper/references/handbuch-fetch.md): where on a pattern page the real example HTML sits
+- [Pattern index](skills/stadt-wien-doop-prototyper/references/pattern-index.md): the closed list of 68 patterns and the tags each one uses
+- [Allowlist](skills/stadt-wien-doop-prototyper/references/allowlist.json): every allowed tag, attribute, class and icon id, generated from the handbook
+- [check_frame.py](skills/stadt-wien-doop-prototyper/scripts/check_frame.py): validates frame HTML against the allowlist
+- [refresh_allowlist.py](skills/stadt-wien-doop-prototyper/scripts/refresh_allowlist.py): rebuilds the allowlist when the handbook or theme changes
+- [Foundations](skills/stadt-wien-doop-prototyper/references/foundations.md): tokens for checking a screenshot
+- [Layout archetypes](skills/stadt-wien-doop-prototyper/references/layout-archetypes.md): sequences taken from live pages
 
 ## Icons and illustrations
 
@@ -106,7 +112,7 @@ Paper is the second canvas, used when the prompt names Paper or Doop is not sign
 
 - [Handbook](https://handbuch.wien.gv.at/)
 - [Pattern library](https://handbuch.wien.gv.at/pattern-library/patterns/)
-- [Erste Schritte](https://handbuch.wien.gv.at/development/erste-schritte/) — current theme version and the script URL
+- [Erste Schritte](https://handbuch.wien.gv.at/development/erste-schritte/): current theme version and the script URL
 - [wien.gv.at](https://www.wien.gv.at/)
 - [Doop](https://doop.design/docs)
 

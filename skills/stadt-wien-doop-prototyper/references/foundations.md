@@ -1,8 +1,8 @@
 # Foundations
 
-These notes are for checking a screenshot and for the rare gap that has no pattern. They are not styles to paste over a component. The theme CSS applies the real values. Recheck [colors](https://handbuch.wien.gv.at/look-and-feel/farben/), [typography](https://handbuch.wien.gv.at/look-and-feel/typography/), and the theme file when a number matters.
+These notes are only for checking a screenshot. They are not styles to paste over a component, and they are not a kit for building a missing pattern. A region with no pattern is a labelled gap (see "Pattern lock" in [SKILL.md](../SKILL.md)), never a hand-styled block. The theme CSS applies the real values. Recheck [colors](https://handbuch.wien.gv.at/look-and-feel/farben/), [typography](https://handbuch.wien.gv.at/look-and-feel/typography/), and the theme file when a number matters.
 
-Measured against theme **v2.10.0** on 2026-10-16. A newer theme wins.
+Measured against theme v2.10.0 on 2026-10-16. A newer theme wins.
 
 ## Color
 
@@ -47,4 +47,4 @@ Font stack, already in the theme: Wiener Melange, then Lucida Sans Unicode, Luci
 
 ## Icons
 
-See [icons-illustrations.md](icons-illustrations.md). UI icons that come inside a fetched sample stay as its `<wm-icon iconid="…">` (79 built-in symbols such as `burger`, `search`, `chevron-left`, `external`, `download`, `close`). Every icon you *choose* is a pictogram from the handbook icon page, and every illustration comes from the handbook illustration page. No other icon or illustration source.
+See [icons-illustrations.md](icons-illustrations.md). UI icons that come inside a fetched sample stay as its `<wm-icon iconid="…">` (79 built-in symbols such as `burger`, `search`, `chevron-left`, `external`, `download`, `close`; the full list is the `icons` array in [allowlist.json](allowlist.json)). Any other `iconid` renders nothing. Every icon you *choose* is a pictogram from the handbook icon page, and every illustration comes from the handbook illustration page. No other icon or illustration source.

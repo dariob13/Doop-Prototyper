@@ -1,18 +1,30 @@
 # Changelog
 
-## 1.2.0 — 2026-11-04
+## 1.3.0 (2026-12-01)
+
+Adds a pattern lock. The skill now uses only patterns from the Wiener Melange pattern library and never invents or modifies them.
+
+- SKILL.md has a new "Pattern lock" section. It lists what may change in a copied example (text, links, images, item count, documented attribute values) and what is forbidden (new patterns, modified patterns, custom CSS or classes, markup from memory, invented icons). A region with no pattern is a labelled `data-wm-gap` paragraph, not a hand-built block.
+- New `references/allowlist.json`, generated from the Code tab of all 482 handbook examples: 68 patterns, 57 `wm-*` tags with their attributes and seen values, the classes used in examples, and the 79 icon ids from the theme's `Icon.js`. It also lists the 9 elements that `bundle.min.js` registers but the handbook does not document (for example `wm-badge`, `wm-figure`, `wm-tourismuszeile`), which are banned.
+- New `scripts/check_frame.py`, which validates frame HTML against the allowlist, including handbook pictogram and illustration URLs against the catalogs. Required before a frame counts as done. The whole offline snapshot in `references/samples/` passes it.
+- New `scripts/refresh_allowlist.py`, which rebuilds the allowlist from the live handbook.
+- Pattern index regenerated from the handbook. It now lists the tags each pattern uses and the theme elements that are not patterns.
+- handbuch-fetch.md: the Code tab is the canonical source. For `header`, `menu`, `footer` and other full-page patterns, the Vorschau tab only holds a link to a template page.
+- Removed the permissions for "labelled extra CSS" and for grey image and map placeholders. An empty photo or illustration slot keeps the sample's own handbook image. Maps use the `map` pattern. Layout archetypes now name the pattern slug for every step.
+
+## 1.2.0 (2026-11-04)
 
 - No terminal needed. `dist/stadt-wien-doop-prototyper.zip` uploads in the Claude app (Customize > Skills > Upload a skill), or a Team/Enterprise owner provisions it for everyone. Doop connects as a custom connector in the app.
 - `scripts/fetch_pattern.py` fetches the handbook samples. It follows the header's template link, so it copies the real header and not the "Header öffnen" link. `scripts/snapshot_patterns.py` saves an offline copy of all samples to `references/samples/`, and the skill uses it when its sandbox has no network.
 - Handbook changes from 2026-11-04: `divider` is now `trenner`, there is a new pattern `ladebildschirm`, and the icon and illustration catalogs are refreshed.
 
-## 1.1.0 — 2026-11-04
+## 1.1.0 (2026-11-04)
 
 - Icons and illustrations: only the official handbook sources are allowed. Icons come from <https://handbuch.wien.gv.at/look-and-feel/icons-und-illustrationen/icons/> (228 pictograms) and illustrations from <https://handbuch.wien.gv.at/look-and-feel/icons-und-illustrationen/illustrationen/> (219).
 - New `scripts/fetch_assets.py` (search and `--refresh`), `references/icons-illustrations.md`, and cached catalogs `references/icon-catalog.tsv` and `references/illustration-catalog.tsv`.
 - UI icons inside fetched samples stay as `wm-icon`. Chosen content icons are pictogram `<img>`s. Illustrations are flagged for Handbuch-team sign-off.
 
-## 1.0.0 — 2026-11-03
+## 1.0.0 (2026-11-03)
 
 First release of `stadt-wien-doop-prototyper`.
 

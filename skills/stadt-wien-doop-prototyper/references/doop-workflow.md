@@ -39,11 +39,12 @@ Keep any `data-doop-*` attribute already on an element. `data-doop-id` is how co
 
 Frame HTML is parsed as a document and morphed into the iframe. A `<link rel="stylesheet">` in `head` loads. A `<script src type="module">` is reinserted so it runs. `assets.wien.gv.at` sends `Access-Control-Allow-Origin: *` for the theme CSS, `bundle.min.js`, and the font (checked 2026-11-03), so the sandboxed frame can load them.
 
-`create_frame` defaults to 640×480. Always pass 375 or 1440 and a tall height. The theme's breakpoints are 48em and 64em, so a 375 frame is the mobile layout and a 1440 frame is the desktop layout of the **same** HTML.
+`create_frame` defaults to 640×480. Always pass 375 or 1440 and a tall height. The theme's breakpoints are 48em and 64em, so a 375 frame is the mobile layout and a 1440 frame is the desktop layout of the same HTML.
 
 ## What the generic Doop guide gets wrong here
 
-- Inline CSS that restyles a card, header, or button. The theme already did that. Extra CSS is only for a gap the handbook does not cover, and it must be labelled.
+- Inline CSS, `<style>` blocks, or new classes. The theme already styles every pattern. No extra CSS is allowed, not even for a gap: a gap is a labelled placeholder paragraph, not a hand-built component.
+- `create_components` / `<doop-use>` for Stadt Wien patterns. A Doop component is a redrawn copy that drifts from the handbook. Put the fetched `<wm-*>` markup directly in the frame.
 - `search_icons`, `search_logos`, `list_backgrounds`, and `generate_image` for Stadt Wien chrome, icons, illustrations, or official photography. Icons and illustrations come only from the handbook catalogs ([icons-illustrations.md](icons-illustrations.md)).
 - Treating `import_webpage` as the prototype. The importer strips scripts. The snapshot is the reference beside the real frames.
 - Stock photography and invented wordmarks.
@@ -59,6 +60,8 @@ Send raw markup. Never HTML-escape the chunk.
 5. Footer example. `done=true`, and close `body` and `html`.
 
 End every chunk on a closed element. A 1–4 KB chunk is the Doop habit; a real header with the logo SVG can be larger. Send the header whole anyway. Splitting inside the logo path paints a broken mark.
+
+Before `done=true` on the last chunk, run `python3 -I scripts/check_frame.py` on the full document and fix every error.
 
 Repeat the identical stream for `Desktop`. If the two frames drift, `get_frame` on `Mobil` and `set_frame_html` that document into `Desktop`, then only the width differs.
 

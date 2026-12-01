@@ -5,7 +5,7 @@
 - Icons (pictograms): <https://handbuch.wien.gv.at/look-and-feel/icons-und-illustrationen/icons/> (cached in [icon-catalog.tsv](icon-catalog.tsv))
 - Illustrations: <https://handbuch.wien.gv.at/look-and-feel/icons-und-illustrationen/illustrationen/> (cached in [illustration-catalog.tsv](illustration-catalog.tsv))
 
-Never use `search_icons`, other icon sets, emoji, generated images, stock art, or hand-drawn SVG instead. If nothing in the catalog fits, leave the icon out (or use the image placeholder for an illustration slot), and list it in the handoff as `Icon fehlt: <Begriff>` / `Illustration fehlt: <Begriff>`.
+Never use `search_icons`, other icon sets, emoji, generated images, stock art, or hand-drawn SVG instead. If nothing in the catalog fits, leave the icon out (an illustration slot keeps the sample's own handbook image), and list it in the handoff as `Icon fehlt: <Begriff>` / `Illustration fehlt: <Begriff>`.
 
 ## Finding one
 
@@ -47,10 +47,10 @@ The pictograms are black line art and are meant to be shown as they are. Do not 
 
 ## Illustrations
 
-- Use one only when the brief asks for an illustration or the live page already shows one. A photo slot stays a photo (the live page's own image) or the grey image placeholder. Do not replace photos with illustrations on your own.
+- Use one only when the brief asks for an illustration or the live page already shows one. A photo slot stays a photo: the live page's own image, or the sample's own handbook image. Do not replace photos with illustrations on your own.
 - Pick from the illustration catalog by name or keyword. Embed as `<img src="<catalog URL>" alt="<name>">` in the slot where the sample has its image (`slot="media"` etc.).
 - **The handbook requires sign-off:** "Wenn Sie eine Illustration verwenden möchten, stimmen Sie sich bitte mit dem Handbuch-Team ab." Every illustration used goes on the handoff's open-items list as `Illustration „<Name>“ – Freigabe Handbuch-Team nötig`.
-- No match: grey image placeholder plus `Illustration fehlt: <Begriff>` in the handoff.
+- No match: keep the sample's own handbook image and add `Illustration fehlt: <Begriff>` to the handoff.
 
 ## In the handoff
 
