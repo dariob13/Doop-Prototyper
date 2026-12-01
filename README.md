@@ -100,7 +100,6 @@ An imported copy of the live page is a reference only. Doop strips scripts on im
 - [Foundations](skills/stadt-wien-doop-prototyper/references/foundations.md): tokens for checking a screenshot
 - [Examples](skills/stadt-wien-doop-prototyper/references/examples.md): the handbook's sample pages (Musterseiten), section by section, mapped to patterns
 - [Voice](skills/stadt-wien-doop-prototyper/references/voice.md): how wien.gv.at writes (Leicht verständliche Sprache and Schreibweisen), with examples from live pages
-- [Accessibility](skills/stadt-wien-doop-prototyper/references/accessibility.md): WCAG 2.2 Level AA, all 55 criteria applied to a prototype
 - [Layout archetypes](skills/stadt-wien-doop-prototyper/references/layout-archetypes.md): sequences taken from live pages
 
 ## Icons and illustrations

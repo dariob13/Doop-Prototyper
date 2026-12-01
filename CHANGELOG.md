@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 (2026-12-01)
+
+- Removed `references/accessibility.md`. SKILL.md keeps the WCAG 2.2 Level AA requirement from the handbook and a short checklist; links to the removed file are gone from SKILL.md, voice.md and the README.
+
 ## 1.4.0 (2026-12-01)
 
 - New `references/examples.md`: the 15 handbook sample pages (Musterseiten: overview pages, detail pages, Amtsweg, form flows), each as a section-by-section table with the pattern and variant that builds it, plus the layout rules they share and which sample fits which brief. SKILL.md now starts every build by picking a sample page.

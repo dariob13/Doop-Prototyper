@@ -117,7 +117,7 @@ When you list genders, the categories are: weiblich, männlich, divers, inter, o
 - Always write out: "zum Beispiel" (not "z.B."), "beziehungsweise" (not "bzw."), "und so weiter" (not "usw."), "Wiener" (not "Wr.").
 - Uncommon abbreviations: long form first, abbreviation in brackets, then the abbreviation: "Kohlenstoffdioxid (CO2)", then "CO2".
 - In headings, teasers and tables the long form may be dropped for space.
-- Common anglicisms are fine ("E-Mail"). Uncommon English terms get explained or translated. Mark foreign-language phrases in the HTML with `lang` (see [accessibility.md](accessibility.md)).
+- Common anglicisms are fine ("E-Mail"). Uncommon English terms get explained or translated. Mark foreign-language phrases in the HTML with `lang`.
 - Quotation marks only for literal quotes.
 
 ## Copy for page elements
