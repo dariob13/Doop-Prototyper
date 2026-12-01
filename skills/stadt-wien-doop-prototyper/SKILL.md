@@ -76,9 +76,13 @@ Use sources in this order. Record the URL, access date, and theme version in a c
 2. The pattern page on [handbuch.wien.gv.at/pattern-library/patterns/](https://handbuch.wien.gv.at/pattern-library/patterns/) for the markup of each region.
 3. The handbook for usage rules: [patterns](https://handbuch.wien.gv.at/pattern-library/patterns/), [colors](https://handbuch.wien.gv.at/look-and-feel/farben/), [typography](https://handbuch.wien.gv.at/look-and-feel/typography/), [icons](https://handbuch.wien.gv.at/look-and-feel/icons-und-illustrationen/), [development](https://handbuch.wien.gv.at/development/anforderungen/), [editorial](https://handbuch.wien.gv.at/redaktion/).
 4. The theme CSS, version from the handbook footer or [Erste Schritte](https://handbuch.wien.gv.at/development/erste-schritte/). Cached version on 2026-11-03: v2.10.0. Recheck it.
-5. [references/foundations.md](references/foundations.md) and [references/layout-archetypes.md](references/layout-archetypes.md) when the live page and the handbook do not already settle a measurement or a sequence.
+5. [references/examples.md](references/examples.md) for the section sequence: the handbook's sample pages, mapped to patterns. Then [references/layout-archetypes.md](references/layout-archetypes.md) and [references/foundations.md](references/foundations.md) when the live page and the handbook do not already settle a sequence or a measurement.
 
 `import_webpage` of a live wien.gv.at URL is only a reference frame. Doop strips scripts from imports, so `<wm-*>` on that snapshot are frozen. Leave it untouched. Build the prototype in separate frames from handbook HTML.
+
+## Plan the page
+
+wien.gv.at pages share one layout logic. Before you fetch anything, open [references/examples.md](references/examples.md), pick the sample page closest to the brief (overview, detail, Amtsweg, form), and copy its section order: stage, tags, sections, contact, footer. Adapt the order only where the live page or the brief needs it, and name the sample you started from in the handoff.
 
 ## Build in Doop
 
@@ -100,7 +104,7 @@ Component behavior lives in the shadow DOM. Edit the light DOM you fetched (slot
 
 ## Content
 
-Write clear German unless asked otherwise. Prefer the live page's wording, links, and contact names. Check department names, prices, hours, dates, and statistics against a current official page and keep the source. Mark drafted sentences as draft. Unknown facts stay explicit placeholders (`[Telefonnummer prüfen]`). Never invent a plausible address, price, phone number, or opening hour.
+Write clear German in the wien.gv.at voice unless asked otherwise: B1 level, "Sie", most important first, the city's spelling of numbers, dates, money, phone numbers and department names. The rules and before/after examples are in [references/voice.md](references/voice.md). Prefer the live page's wording, links, and contact names. Check department names, prices, hours, dates, and statistics against a current official page and keep the source. Mark drafted sentences as draft. Unknown facts stay explicit placeholders (`[Telefonnummer prüfen]`). Never invent a plausible address, price, phone number, or opening hour.
 
 Images on a prototype of an existing page may use that page's absolute image URLs. A new topic with no permitted photo keeps the example's own handbook image (made absolute) and says so in the handoff. Do not build a coloured placeholder box. A map is the `map` pattern with its example coordinates and a note to verify the location. Do not draw a fake map or generate a photograph of a facility.
 
@@ -108,8 +112,8 @@ Images on a prototype of an existing page may use that page's absolute image URL
 
 Compare both screenshots with the live page at the same widths: header, stage title box, tags, card grid, section bands, quicklinks, footer. Check wrapping, clipping, empty bands, and components that never upgraded.
 
-Heading order is one H1 in the stage, then H2 per section or card. Links that leave the site keep the external icon from the link pattern. Focus styling is the theme's (3 px, interactive color). A Doop frame does not prove keyboard or screen-reader behavior; list those checks in the handoff.
+WCAG 2.2 Level AA is mandatory on wien.gv.at. Go through the 15 points in [references/accessibility.md](references/accessibility.md): skip link, `lang`, title, one H1 in the stage then H2 per section, alt texts, link texts, real lists and tables, labels and errors, no autoplay, media alternatives. Links that leave the site keep the external icon from the link pattern. Focus styling is the theme's (3 px, interactive color). A Doop frame does not prove keyboard or screen-reader behavior; list those checks in the handoff.
 
 ## Handoff
 
-For a build, return the canvas URL, both frame names and sizes, the theme version, the pattern URLs and variant names you fetched, the `check_frame.py` summary line, what you checked on the screenshots, every gap, and any substitution. For a blueprint, return the section sequence, the pattern slug and variant for each section (only from the closed list), draft content, gaps, and assumptions. Claim only the frames and facts you actually checked.
+For a build, return the canvas URL, both frame names and sizes, the theme version, the pattern URLs and variant names you fetched, the sample page from examples.md you started from, the `check_frame.py` summary line, what you checked on the screenshots, the accessibility block from accessibility.md, every gap, and any substitution. For a blueprint, return the section sequence, the pattern slug and variant for each section (only from the closed list), draft content, gaps, and assumptions. Claim only the frames and facts you actually checked.

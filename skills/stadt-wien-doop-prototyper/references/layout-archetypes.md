@@ -1,5 +1,7 @@
 # Layout archetypes
 
+Start with [examples.md](examples.md): it maps the handbook's own sample pages to patterns and is the first reference for a page sequence. The sequences below are extra examples from live pages.
+
 Starting sequences for a brief that does not already name its sections. They are editorial notes from live pages on 2026-10-16, not handbook templates. Open the live URL before trusting a sequence. If it redirects or is gone, record the page you used instead.
 
 Every line names the pattern slug that builds it, all from the closed list in [pattern-index.md](pattern-index.md). Fetch that pattern and pick the variant that matches. A line with no matching variant becomes a labelled gap, not a custom block. Skip a section that does not help the citizen task.

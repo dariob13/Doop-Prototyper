@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 (2026-12-01)
+
+- New `references/examples.md`: the 15 handbook sample pages (Musterseiten: overview pages, detail pages, Amtsweg, form flows), each as a section-by-section table with the pattern and variant that builds it, plus the layout rules they share and which sample fits which brief. SKILL.md now starts every build by picking a sample page.
+- New `references/voice.md`: the wien.gv.at writing rules from Leicht verständliche Sprache (word, sentence and text level) and the handbook's Schreibweisen (numbers, dates, money, phone, addresses, departments, gender-fair language, abbreviations, English edition), with before/after examples and copy taken from the sample pages.
+- New `references/accessibility.md`: WCAG 2.2 Level AA, which the handbook makes mandatory. A 15-point checklist for every prototype, all 55 Level A and AA criteria mapped to theme, prototype or later testing, and an accessibility block for the handoff.
+- examples.md notes that live pages use `<wm-figure>`, which is not a handbook pattern; prototypes use `bild`.
+
 ## 1.3.0 (2026-12-01)
 
 Adds a pattern lock. The skill now uses only patterns from the Wiener Melange pattern library and never invents or modifies them.

@@ -98,6 +98,9 @@ An imported copy of the live page is a reference only. Doop strips scripts on im
 - [check_frame.py](skills/stadt-wien-doop-prototyper/scripts/check_frame.py): validates frame HTML against the allowlist
 - [refresh_allowlist.py](skills/stadt-wien-doop-prototyper/scripts/refresh_allowlist.py): rebuilds the allowlist when the handbook or theme changes
 - [Foundations](skills/stadt-wien-doop-prototyper/references/foundations.md): tokens for checking a screenshot
+- [Examples](skills/stadt-wien-doop-prototyper/references/examples.md): the handbook's sample pages (Musterseiten), section by section, mapped to patterns
+- [Voice](skills/stadt-wien-doop-prototyper/references/voice.md): how wien.gv.at writes (Leicht verständliche Sprache and Schreibweisen), with examples from live pages
+- [Accessibility](skills/stadt-wien-doop-prototyper/references/accessibility.md): WCAG 2.2 Level AA, all 55 criteria applied to a prototype
 - [Layout archetypes](skills/stadt-wien-doop-prototyper/references/layout-archetypes.md): sequences taken from live pages
 
 ## Icons and illustrations
