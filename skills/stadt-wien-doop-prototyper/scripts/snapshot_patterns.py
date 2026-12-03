@@ -7,7 +7,7 @@ handbuch.wien.gv.at. The skill then reads these files instead of fetching live.
 Run after every theme release (selfcheck.py tells you when):
   python3 -I snapshot_patterns.py
 
-Writes references/samples/<slug>.html (every variant, header compacted) and
+Writes references/samples/<slug>.html (every variant; header whitespace-compacted, logo linked to www.wien.gv.at) and
 references/samples/INDEX.md (slug, variants, theme version, date).
 Standard library only.
 """
@@ -56,7 +56,7 @@ def main():
             continue
         parts = [f"<!-- Snapshot of {url} · theme v{version} · {today} -->"]
         for n, v in enumerate(vs):
-            html = fp.compact(v["html"], slug == "header") if slug == "header" else v["html"]
+            html = fp.compact(fp.portal_logo(v["html"])) if slug == "header" else v["html"]
             parts.append(f"<!-- Source: {v['source']} — variant {n}: {v['name']} -->\n{html}\n")
         name = slug.replace("/", "_")
         (OUT / f"{name}.html").write_text("\n".join(parts), encoding="utf-8")

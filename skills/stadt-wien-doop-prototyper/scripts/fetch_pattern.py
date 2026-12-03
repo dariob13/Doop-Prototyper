@@ -187,7 +187,7 @@ def main():
     ap.add_argument("--index", type=int)
     ap.add_argument("--version", action="store_true")
     ap.add_argument("--compact", action="store_true",
-                    help="collapse whitespace; for the header also drop nested demo submenus")
+                    help="collapse whitespace between tags (the markup itself is unchanged)")
     a = ap.parse_args()
     if a.version:
         print(theme_version() or "unknown")
@@ -213,29 +213,25 @@ def main():
         sys.exit(3)
     for n, v in sel:
         out = v["html"]
+        if a.slug.strip("/") == "header":
+            out = portal_logo(out)
         if a.compact:
-            out = compact(out, a.slug.strip("/") == "header")
+            out = compact(out)
         print("<!-- Source: %s — variant %d: %s -->" % (v["source"], n, v["name"]))
         print(out)
         print()
 
 
-def compact(s, is_header):
-    if is_header:
-        # Keep logo, search, menu button, language/service lists and first-level
-        # menu items; drop the nested demo submenus (hidden until the menu opens).
-        def strip_nested(m):
-            block = m.group(0)
-            # Remove every <ul> that directly follows a menu item's link.
-            while True:
-                mm = re.search(r"(<li>\s*<a[^>]*>[^<]*(?:<wm-icon[^>]*></wm-icon>)?[^<]*</a>\s*)<ul>", block)
-                if not mm:
-                    break
-                start = mm.end() - len("<ul>")
-                end = balanced(block, start, "ul")
-                block = block[:start] + block[end:]
-            return block
-        s = re.sub(r"<wm-nav-main\b.*?</wm-nav-main>", strip_nested, s, flags=re.S)
+def portal_logo(s):
+    """The template's logo links to "/", which absolutize() turns into the handbook
+    home page. On wien.gv.at the logo goes to the portal home page."""
+    return re.sub(r'(<wm-header>\s*<div[^>]*>\s*<a href=")' + re.escape(BASE) + r'/"',
+                  r'\1https://www.wien.gv.at/"', s, count=1)
+
+
+def compact(s):
+    # Whitespace only. Earlier versions also dropped the header's nested submenus,
+    # which made the opened menu differ from wien.gv.at; every element is kept now.
     s = re.sub(r">\s+<", "><", s)
     s = re.sub(r"\s{2,}", " ", s)
     return s.strip()

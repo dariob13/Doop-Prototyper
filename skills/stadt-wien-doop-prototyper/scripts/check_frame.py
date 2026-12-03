@@ -13,6 +13,7 @@ ERROR  a <wm-icon iconid> that is not in the theme's icon set
 ERROR  a handbook pictogram or illustration <img> whose URL is not in the catalogs
 ERROR  a <style> element, or a stylesheet / script that is not the theme from assets.wien.gv.at
 ERROR  a "Source:" comment that points at a slug that is not in the pattern list
+ERROR  a wien.gv.at header (wm-header without microsite) on a page whose <html> lacks class "wien"
 WARN   an enum value (color, size, kind, gap, ...) that no handbook example uses
 WARN   an inline style attribute (allowed only when copied verbatim from the example)
 WARN   an inline <script> (allowed only when copied verbatim from a handbook example)
@@ -35,6 +36,10 @@ GLOBAL_ATTRS = re.compile(
     r"^(id|slot|lang|dir|hidden|role|tabindex|title|aria-[\w-]+|data-doop-[\w-]+|data-demo[\w-]*|data-wm-gap)$"
 )
 THEME_ORIGIN = "https://assets.wien.gv.at/theme/"
+# Classes wien.gv.at and the handbook templates set on <html>. "wien" switches the
+# theme to the wien.gv.at header layout (no nav band above the header, full-width
+# search); without it the header renders like a microsite header.
+HTML_CLASSES = {"wm-no-js", "wien"}
 ASSET_PREFIX = "https://handbuch.wien.gv.at/look-and-feel/icons-und-illustrationen/"
 
 TAG_RE = re.compile(r"<([a-zA-Z][\w-]*)((?:\s+[^\s=>/]+(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+))?)*)\s*/?>")
@@ -95,11 +100,17 @@ def check(name, src):
         flags=re.I,
     )
 
+    html_classes, portal_header_at = None, None
     for m in TAG_RE.finditer(body):
         tag, at = m.group(1).lower(), m.start()
         attrs = {}
         for a in ATTR_RE.finditer(m.group(2) or ""):
             attrs[a.group(1).lower()] = next((g for g in a.group(3, 4, 5) if g is not None), "")
+
+        if tag == "html":
+            html_classes = set(attrs.get("class", "").split())
+        if tag == "wm-header" and "microsite" not in attrs and portal_header_at is None:
+            portal_header_at = at
 
         if "-" in tag:
             spec = ALLOW["tags"].get(tag)
@@ -126,6 +137,8 @@ def check(name, src):
                         "Use a handbook pictogram <img> instead (see icons-illustrations.md)")
 
         for c in attrs.get("class", "").split():
+            if tag == "html" and c in HTML_CLASSES:
+                continue
             if c not in ALLOW["classes"]:
                 err(at, f'class "{c}" on <{tag}>: no handbook example uses it')
         if "style" in attrs and tag != "html":
@@ -144,6 +157,10 @@ def check(name, src):
                 err(at, f"script {attrs['src']}: only theme JS may be loaded")
             if "src" not in attrs:
                 warn(at, "inline <script>: keep only if copied verbatim from a handbook example")
+
+    if portal_header_at is not None and html_classes is not None and "wien" not in html_classes:
+        err(portal_header_at, 'wien.gv.at header without <html class="wm-no-js wien">: the theme then renders '
+                              "an empty band above the header and a narrow search field. See page-shell.md")
 
     if not cited:
         warns.append(f'{name}  WARN   no "<!-- Source: https://handbuch.wien.gv.at/pattern-library/patterns/<slug>/ -->" comments found')

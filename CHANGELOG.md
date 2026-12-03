@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.2 (2026-12-03)
+
+Fixes the header not matching wien.gv.at.
+
+- page-shell.md: `<html lang="de" class="wm-no-js wien">`, as on wien.gv.at and the handbook header template. The theme only applies the wien.gv.at header layout under `.wien`; without it the header got an empty band of about 55 px above it and a narrow search field.
+- check_frame.py: an ERROR when a wien.gv.at header (no `microsite`) sits on a page whose `<html>` lacks `wien`; `wien` and `wm-no-js` are allowed on `<html>`.
+- fetch_pattern.py: `--compact` now only collapses whitespace. It no longer deletes the header's nested submenus, so the opened menu matches the live site. The header logo now links to https://www.wien.gv.at/ instead of the handbook home page.
+- references/samples/header.html regenerated with the full menus and the corrected logo link.
+
 ## 1.4.1 (2026-12-01)
 
 - Removed `references/accessibility.md`. SKILL.md keeps the WCAG 2.2 Level AA requirement from the handbook and a short checklist; links to the removed file are gone from SKILL.md, voice.md and the README.
